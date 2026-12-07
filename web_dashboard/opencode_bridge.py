@@ -372,7 +372,7 @@ def build_consensus_parlays(consensus_matches, active_parlays_fallback):
     parlays = []
     pairs = [(0, 1, "方案 1【双模型全票共识 · 稳串首选】", "DUAL_CONSENSUS_SOLID")]
     if len(clean_legs) >= 3:
-        pairs.append((1, 2, "方案 2【双模型全票共识 · 均衡价值】", "DUAL_CONSENSUS_VALUE"))
+        pairs.append((1, 2, "方案 2【双模型全票共识 · 博杀高赔单】", "DUAL_CONSENSUS_VALUE"))
 
     for i, j, title, ptype in pairs[:2]:
         m1, op1, p1, sp1 = clean_legs[i]

@@ -1,5 +1,5 @@
 {
-  "last_update_time": "2026-12-07 15:17:10",
+  "last_update_time": "2026-12-07 15:25:21",
   "today_date": "2026-12-07",
   "yesterday_results": [
     {
@@ -4141,7 +4141,7 @@
       "notes": "模型严选实盘组合，严格剔除 <1.40 蚊子肉并锁定高胜率方向"
     },
     {
-      "scheme_name": "方案 2【高置信解耦备选单】",
+      "scheme_name": "方案 2【博杀高赔单】",
       "anchor_leg": "[周一005] 阿尔维卡 vs 摩雷伦斯 让球(-1)-让负 @1.82",
       "edge_leg": "[周一002] 佛罗伦萨 vs 卡利亚里 让球(-1)-让负 @2.14",
       "combined_odds": 3.89,
@@ -5326,7 +5326,7 @@
         "notes": "模型严选实盘组合，严格剔除 <1.40 蚊子肉并锁定高胜率方向"
       },
       {
-        "scheme_name": "方案 2【高置信解耦备选单】",
+        "scheme_name": "方案 2【博杀高赔单】",
         "anchor_leg": "[周一005] 阿尔维卡 vs 摩雷伦斯 让球(-1)-让负 @1.82",
         "edge_leg": "[周一002] 佛罗伦萨 vs 卡利亚里 让球(-1)-让负 @2.14",
         "combined_odds": 3.89,
@@ -5337,12 +5337,5 @@
       }
     ]
   },
-  "status_msg": "今日竞彩官方正式在售共 5 场（含双模型12场审计 & 第 26180 期任九），已全量同步上架！",
-  "dual_backtest_stats": {
-    "tracked_days": 4,
-    "ledger_entries": 14,
-    "parlay_archive_days": 12,
-    "latest_yesterday_hit_rate": "待积累",
-    "note": "随每日 ledger.csv 与 parlay_history 自动累计，满 20+ 比赛日后用于模型参数回测校准。"
-  }
+  "status_msg": "今日竞彩官方正式在售共 5 场（含双模型12场审计 & 第 26180 期任九），已全量同步上架！"
 }

@@ -888,7 +888,7 @@ def generate_parlays_and_ren9_for_matches(matches, ren9_draw=None):
             "notes": "模型严选实盘组合，严格剔除 <1.40 蚊子肉并锁定高胜率方向"
         },
         {
-            "scheme_name": "方案 2【高置信解耦备选单】",
+            "scheme_name": "方案 2【博杀高赔单】",
             "anchor_leg": f"[{l3[2]['num']}] {l3[2]['home']} vs {l3[2]['away']} {l3[3]} @{l3[4]}",
             "edge_leg": f"[{l4[2]['num']}] {l4[2]['home']} vs {l4[2]['away']} {l4[3]} @{l4[4]}",
             "combined_odds": c2_odds,
