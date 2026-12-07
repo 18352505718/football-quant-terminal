@@ -373,10 +373,8 @@ def build_consensus_parlays(consensus_matches, active_parlays_fallback):
     pairs = [(0, 1, "方案 1【双模型全票共识 · 稳串首选】", "DUAL_CONSENSUS_SOLID")]
     if len(clean_legs) >= 3:
         pairs.append((1, 2, "方案 2【双模型全票共识 · 均衡价值】", "DUAL_CONSENSUS_VALUE"))
-    if len(clean_legs) >= 4:
-        pairs.append((2, 3, "方案 3【双模型全票共识 · 进取高赔】", "DUAL_CONSENSUS_HANDICAP"))
 
-    for i, j, title, ptype in pairs:
+    for i, j, title, ptype in pairs[:2]:
         m1, op1, p1, sp1 = clean_legs[i]
         m2, op2, p2, sp2 = clean_legs[j]
         parlays.append({
@@ -434,8 +432,16 @@ def sync_opencode_to_pipeline(push_render=True):
     dual_review, consensus_matches = build_dynamic_dual_review(date_str, prep_map, scan_data, active_matches, cr_meta)
     cache["dual_agent_review"] = dual_review
     cache["dual_backtest_stats"] = compute_dual_history_stats(cache)
-    if consensus_matches:
-        cache["active_parlays"] = build_consensus_parlays(consensus_matches, cache.get("active_parlays", []))
+    parlay_hist = cache.setdefault("parlay_history", {})
+    existing_locked = parlay_hist.get(date_str)
+    if existing_locked:
+        # 严格保持当日首推锁定，不再覆盖
+        cache["active_parlays"] = existing_locked[:2]
+    elif consensus_matches:
+        new_parlays = build_consensus_parlays(consensus_matches, cache.get("active_parlays", []))[:2]
+        if new_parlays:
+            cache["active_parlays"] = new_parlays
+            parlay_hist[date_str] = new_parlays
 
     with open(cache_path, "w", encoding="utf-8") as f:
         json.dump(cache, f, ensure_ascii=False, indent=2)

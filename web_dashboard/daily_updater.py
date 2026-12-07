@@ -1543,7 +1543,15 @@ def run_update_now():
     elif len(current_matches) >= 3:
         print(f"体彩官方当前挂牌在售比赛 {len(current_matches)} 场")
         enriched = build_quant_data_for_matches(current_matches)
-        parlays, ren9 = generate_parlays_and_ren9_for_matches(enriched, ren9_draw=ren9_draw)
+        parlays_new, ren9 = generate_parlays_and_ren9_for_matches(enriched, ren9_draw=ren9_draw)
+        today_str = now_cn.date().isoformat()
+        # 每日首推锁定：一旦当日 2串1 已生成并归档，后续刷新绝不随赔率波动或早场开赛而漂移改单
+        if parlay_history.get(today_str):
+            parlays = parlay_history[today_str][:2]
+        else:
+            parlays = (parlays_new or [])[:2]
+            if parlays:
+                parlay_history[today_str] = parlays
         bqc_preds = bqc_engine.batch_compute_bqc(enriched)
         dual_review = get_dual_agent_review_data(enriched)
 
@@ -1562,9 +1570,7 @@ def run_update_now():
             for k_old in list(pred_history.keys())[:-60]:
                 pred_history.pop(k_old, None)
 
-        # 归档今日推荐 2串1 方案，供次日严格对账
-        if parlays:
-            parlay_history[now_cn.date().isoformat()] = parlays
+        # 归档容量控制（最近30天；当日方案已在上方首推锁定，不再重复覆盖）
         if len(parlay_history) > 30:
             for k_old_p in list(parlay_history.keys())[:-30]:
                 parlay_history.pop(k_old_p, None)
